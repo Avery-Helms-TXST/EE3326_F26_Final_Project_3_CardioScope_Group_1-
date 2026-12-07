@@ -78,4 +78,4 @@ def test_d5_beat_table_vs_ground_truth():
         assert abs(counts[row.patient_id] - row.true_beats) <= 1, (
             f"{row.patient_id}: {counts[row.patient_id]} vs {row.true_beats}"
         )
-    assert beats.
+    assert beats.groupby("patient_id")["rr_s"].apply(lambda s: s.isna().sum()).eq(1).all()

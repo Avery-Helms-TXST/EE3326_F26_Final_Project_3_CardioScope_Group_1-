@@ -1,4 +1,3 @@
-```python
 """
 File: tests/test_cardioscope.py
 Project: CardioScope (EE 3326 Final Group Project)
