@@ -1,0 +1,7 @@
+patient_id,age,sex,activity,device
+P01,34,F,rest,Holter-A
+P02,27,M,rest,Holter-B
+P03,61,M,post-exercise,Holter-A
+P04,72,F,rest,Holter-B
+P05,45,F,rest,Holter-A
+P06,22,M,post-exercise,Holter-B
