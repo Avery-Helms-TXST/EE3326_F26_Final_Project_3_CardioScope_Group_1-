@@ -8,37 +8,97 @@ Authors / Contributors: Aaliyah Gabrielle Salazar
 """
 
 def bpm_from_rr(rr_s):
-    """Return the heart rate (beats/min) for an R-R interval in seconds."""
+    """Return the heart rate (beats/min) for an R-R interval in seconds.
+    Paramters:
+        rr_s(float):R-R interval in seconds.
+    Returns:
+        float: Heart rate in beats per minute.
+    Raises:
+        ValueError: If the interval is zero or negative.
+    """
+    # Prevent zero or negative heartbeat intervals
     if rr_s <= 0:
         raise ValueError("R-R interval must be positive")
+    # Convert seconds per heartbeat to beats per minute
     return 60.0 / rr_s
 
 
 def samples_to_seconds(n_samples, fs):
-    """Return the duration in seconds of n_samples recorded at fs Hz."""
+    """Return the duration in seconds of n_samples recorded at fs Hz.
+    Parameters:
+        n_samples (int): Number of recorded samples.
+        fs (float): Sampling frequency in Hertz.
+
+    Returns:
+        float: Duration in seconds.
+
+    Raises:
+        ValueError: If the frequency is not positive or the sample count is negative.
+    """
+    # Check that the sampling frequency is valid
     if fs <= 0:
         raise ValueError("Sampling frequency must be positive")
+
+    # Prevent a negative number of samples
     if n_samples < 0:
         raise ValueError("Number of samples cannot be negative")
-    return n_samples / fs
 
+    # Convert the number of samples into seconds
+    return n_samples / fs
+    
 
 def max_heart_rate(age, formula="fox"):
-    """Return the age-predicted maximum heart rate in beats/min."""
+    """Return the age-predicted maximum heart rate in beats/min.
+
+    Parameters:
+        age (float): Age of the individual in years.
+        formula (str): Formula used to estimate heart rate.
+
+    Returns:
+        float: Estimated maximum heart rate in beats per minute.
+
+    Raises: 
+        ValueError: If the age is negative or the formula is invalid.
+    """
+    # Check that the age is not negative
     if age < 0:
         raise ValueError("Age cannot be negative")
+
+    # Calculate maximum heart rate using the Fox formula
     if formula == "fox":
         return 220 - age
+
+    # Calculate maximum heart rate using the Tanaka formula
     elif formula == "tanaka":
         return 208 - 0.7 * age
+
+    # Reject formulas that are not supported
     raise ValueError("formula must be 'fox' or 'tanaka'")
 
 
 def target_zone(age, low_pct=50, high_pct=85):
-    """Return (low, high) heart rate of the training zone in beats/min."""
+    """Return (low, high) heart rate of the training zone in beats/min.
+
+    Parameters:
+        age (float): Age of the individual in years.
+        low_pct (float): Lower percentage of the maximum heart rate.
+        high_pct (float): Upper percentage of the maximum heart rate.
+
+    Returns:
+        tuple: Lower and upper heart rate limits rounded to one decimal place.
+
+    Raises:
+        ValueError: If the percentages are invalid or age is negative.
+    """
+
+    # Ensure the percentage are valid and in the correct order
     if low_pct < 0 or high_pct < low_pct or high_pct > 100:
         raise ValueError("Invalid target-zone percentages")
+
+    # Calculate the estimated maximum heart rate
     hr_max = max_heart_rate(age)
+
+    # Calculate the lower and upper training heart rate limits.
     return (round(hr_max * low_pct / 100, 1), round(hr_max * high_pct / 100, 1))
 
 
