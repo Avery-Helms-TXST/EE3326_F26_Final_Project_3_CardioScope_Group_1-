@@ -39,22 +39,28 @@ from cardioscope.numerics import (
     notch_fft,
 )
 
-# Author: Avery Helms assisted by Gemini
+# Modified by: Enrique Berlanga
 def test_bpm_from_rr_normal_case():
-    assert bpm_from_rr(0.8) == 75.0
+    rr = 0.8
+    result = bpm_from_rr(rr)
+    assert result == 75.0
 
 
-# Author: Avery Helms assisted by Gemini
+# Modified by: Enrique Berlanga
 def test_bpm_from_rr_rejects_bad_input():
+    invalid_rr = 0
     with pytest.raises(ValueError):
-        bpm_from_rr(0)
+        bpm_from_rr(invalid_rr)
 
 
-# Author: Avery Helms assisted by Gemini
+# Modified by: Enrique Berlanga
 def test_max_heart_rate_and_target_zone():
+    age = 20
+
     assert max_heart_rate(40) == 180
-    assert max_heart_rate(20, formula="tanaka") == pytest.approx(194.0)
-    assert target_zone(20) == (100.0, 170.0)
+    assert max_heart_rate(age, formula="tanaka") == pytest.approx(194.0)
+    assert target_zone(age) == (100.0, 170.0)
+
     with pytest.raises(ValueError):
         max_heart_rate(30, "magic")
 
