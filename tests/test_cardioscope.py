@@ -4,6 +4,7 @@ Project: CardioScope (EE 3326 Final Group Project)
 Description: 15-test pytest suite covering Parts A-F, edge/error cases,
     OOP polymorphism, and small hand-made DataFrame cleaning (Part T).
 Authors / Contributors: Avery Helms assisted by Gemini
+Additional Tests: Gisselle Castillo assisted by Gemini
 """
 
 import numpy as np
@@ -66,6 +67,7 @@ def test_max_heart_rate_and_target_zone():
 
 
 # Author: Avery Helms assisted by Gemini
+# Additional Testing: Gisselle Castillo
 def test_classify_heart_rate_boundaries_and_error():
     assert classify_heart_rate(59.9) == "Bradycardia"
     assert classify_heart_rate(60.0) == "Normal"
@@ -74,14 +76,36 @@ def test_classify_heart_rate_boundaries_and_error():
     with pytest.raises(ValueError):
         classify_heart_rate(350)
 
+     # Test the maximum accepted heart rate
+    assert classify_heart_rate(300) == "Tachycardia"
+
+ # Test values outside the accepted range
+    with pytest.raises(ValueError):
+        classify_heart_rate(301)
+    with pytest.raises(ValueError):
+        classify_heart_rate(0)
+    with pytest.raises(ValueError):
+        classify_heart_rate(-10)
 
 # Author: Avery Helms assisted by Gemini
+# Additional Testing: Gisselle Castillo
 def test_find_peaks_simple_edge_and_refractory():
     assert find_peaks_simple([5, 1, 1, 5], 0, 1) == []
     assert find_peaks_simple([0, 1, 0, 3, 0, 0, 2, 0], 0.5, 3) == [3, 6]
 
+     # Test empty signals and signals with too few samples
+        assert find_peaks_simple([], 0.5, 1) == []
+        assert find_peaks_simple([2], 0.5, 1) == []
+        assert find_peaks_simple([0, 2], 0.5, 1) == []
+    # Test a signal containing two distinct peaks
+        assert find_peaks_simple([0, 5, 0, 6, 0], 2, 2) == [1, 3]
+
+    # Test a signal with no peaks above the threshold
+    assert find_peaks_simple([0, 1, 0], 2, 1) == []
+
 
 # Author: Avery Helms assisted by Gemini
+# Additional Testing: Gisselle Castillo
 def test_count_irregular_beats_and_summarize_rhythm():
     assert count_irregular_beats([]) == 0
     assert count_irregular_beats([1.0, 1.0, 1.0, 1.5, 0.5]) == 2
@@ -90,6 +114,20 @@ def test_count_irregular_beats_and_summarize_rhythm():
         "Normal": 1,
         "Tachycardia": 1,
     }
+
+    # Test identical heartbeat intervals
+    assert count_irregular_beats([0.8, 0.8, 0.8]) == 0
+
+    # Test a rhythm summary containing only normal heart rates
+    assert summarize_rhythm([70, 80, 90]) == {
+        "Bradycardia": 0,
+        "Normal": 3,
+        "Tachycardia": 0,
+    }
+
+    # Test an invalid heart rate within a list
+    with pytest.raises(ValueError):
+        summarize_rhythm([70, 0, 120])
 
 # Author: Avery Helms assisted by Gemini
 def test_moving_average_filter_normal_and_error():
