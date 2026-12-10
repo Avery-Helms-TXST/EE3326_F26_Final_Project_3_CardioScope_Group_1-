@@ -126,11 +126,64 @@ pytest -v
 
 
 
-```text
+================================================= test session starts =================================================
+platform win32 -- Python 3.12.13, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\avehe\anaconda3\envs\EE3326_F26\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\avehe\Desktop\School\TXST\2026_Fall\EE3326_F26\EE3326_F26_Final_Project_3_CardioScope_Group_1-
+configfile: pyproject.toml
+plugins: anyio-4.12.1
+collected 48 items
 
-\# Paste your passing `pytest -v` terminal output here before committing
+tests/test_basics.py::test_bpm_from_rr_normal_and_edge PASSED                                                    [  2%]
+tests/test_basics.py::test_bpm_from_rr_invalid PASSED                                                            [  4%]
+tests/test_basics.py::test_samples_to_seconds_normal_and_edge PASSED                                             [  6%]
+tests/test_basics.py::test_samples_to_seconds_invalid PASSED                                                     [  8%]
+tests/test_basics.py::test_max_heart_rate_formulas PASSED                                                        [ 10%]
+tests/test_basics.py::test_max_heart_rate_invalid PASSED                                                         [ 12%]
+tests/test_basics.py::test_target_zone_normal_and_invalid PASSED                                                 [ 14%]
+tests/test_basics.py::test_classify_heart_rate_boundaries_and_invalid PASSED                                     [ 16%]
+tests/test_basics.py::test_find_peaks_simple_cases PASSED                                                        [ 18%]
+tests/test_basics.py::test_count_irregular_beats_cases PASSED                                                    [ 20%]
+tests/test_basics.py::test_summarize_rhythm_cases PASSED                                                         [ 22%]
+tests/test_cardioscope.py::test_bpm_from_rr_normal_case PASSED                                                   [ 25%]
+tests/test_cardioscope.py::test_bpm_from_rr_rejects_bad_input PASSED                                             [ 27%]
+tests/test_cardioscope.py::test_max_heart_rate_and_target_zone PASSED                                            [ 29%]
+tests/test_cardioscope.py::test_classify_heart_rate_boundaries_and_error PASSED                                  [ 31%]
+tests/test_cardioscope.py::test_find_peaks_simple_edge_and_refractory PASSED                                     [ 33%]
+tests/test_cardioscope.py::test_count_irregular_beats_and_summarize_rhythm PASSED                                [ 35%]
+tests/test_cardioscope.py::test_moving_average_filter_normal_and_error PASSED                                    [ 37%]
+tests/test_cardioscope.py::test_notch_fft_and_dominant_frequency PASSED                                          [ 39%]
+tests/test_cardioscope.py::test_detect_r_peaks_and_hrv_metrics PASSED                                            [ 41%]
+tests/test_cardioscope.py::test_clean_ecg_small_handmade_dataframe PASSED                                        [ 43%]
+tests/test_cardioscope.py::test_group_comparison_rounding PASSED                                                 [ 45%]
+tests/test_cardioscope.py::test_signal_validation_edge_and_error PASSED                                          [ 47%]
+tests/test_cardioscope.py::test_filter_polymorphism_across_subclasses PASSED                                     [ 50%]
+tests/test_cardioscope.py::test_filter_pipeline_polymorphism_and_type_error PASSED                               [ 52%]
+tests/test_cardioscope.py::test_build_patients_cohort_report_and_cli PASSED                                      [ 54%]
+tests/test_cli.py::test_f1_build_patients PASSED                                                                 [ 56%]
+tests/test_cli.py::test_f2_cohort_report_vs_ground_truth PASSED                                                  [ 58%]
+tests/test_cli.py::test_f3_run_cli_scripted_and_errors PASSED                                                    [ 60%]
+tests/test_data_pipeline.py::test_d1_load_ecg PASSED                                                             [ 62%]
+tests/test_data_pipeline.py::test_d2_clean_ecg_small_dataframe PASSED                                            [ 64%]
+tests/test_data_pipeline.py::test_d3_clean_ecg_full_dataset PASSED                                               [ 66%]
+tests/test_data_pipeline.py::test_d4_patient_signals PASSED                                                      [ 68%]
+tests/test_data_pipeline.py::test_d5_beat_table_vs_ground_truth PASSED                                           [ 70%]
+tests/test_models.py::test_e1_signal_basics_properties_and_repr PASSED                                           [ 72%]
+tests/test_models.py::test_e2_validation_and_abstract_filter PASSED                                              [ 75%]
+tests/test_models.py::test_e3_segment_preserves_class_and_metadata PASSED                                        [ 77%]
+tests/test_models.py::test_e4_filter_polymorphism_and_immutability PASSED                                        [ 79%]
+tests/test_models.py::test_e5_filter_pipeline_composite_and_polymorphism PASSED                                  [ 81%]
+tests/test_models.py::test_e6_ecg_signal_hr_peaks_and_hrv PASSED                                                 [ 83%]
+tests/test_models.py::test_e7_patient_attach_and_report PASSED                                                   [ 85%]
+tests/test_numerics.py::test_c1_moving_average_filter PASSED                                                     [ 87%]
+tests/test_numerics.py::test_c2_remove_baseline PASSED                                                           [ 89%]
+tests/test_numerics.py::test_c3_notch_fft PASSED                                                                 [ 91%]
+tests/test_numerics.py::test_c4_dominant_frequency PASSED                                                        [ 93%]
+tests/test_numerics.py::test_c5_detect_r_peaks PASSED                                                            [ 95%]
+tests/test_numerics.py::test_c6_hrv_metrics_values PASSED                                                        [ 97%]
+tests/test_numerics.py::test_c7_hrv_metrics_too_few_intervals PASSED                                             [100%]
 
-```
+================================================= 48 passed in 1.48s ==================================================
 
 
 
