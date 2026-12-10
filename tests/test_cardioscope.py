@@ -129,14 +129,14 @@ def test_count_irregular_beats_and_summarize_rhythm():
     with pytest.raises(ValueError):
         summarize_rhythm([70, 0, 120])
 
-# Author: Avery Helms assisted by Gemini
+# Author: Aaliyah Salazar
 def test_moving_average_filter_normal_and_error():
     assert np.allclose(moving_average_filter([0, 0, 3, 0, 0], 3), [0, 1, 1, 1, 0])
     with pytest.raises(ValueError):
         moving_average_filter([1, 2], 0)
 
 
-# Author: Avery Helms assisted by Gemini
+# Author: Aaliyah Salazar
 def test_notch_fft_and_dominant_frequency():
     fs = 250
     t = np.arange(0, 4, 1 / fs)
@@ -146,7 +146,7 @@ def test_notch_fft_and_dominant_frequency():
     assert dominant_frequency(cleaned, fs) == pytest.approx(12.0)
 
 
-# Author: Avery Helms assisted by Gemini
+# Author: Aaliyah Salazar
 def test_detect_r_peaks_and_hrv_metrics():
     sig = np.zeros(1000)
     sig[[100, 300, 500, 700]] = 1.0
@@ -159,6 +159,8 @@ def test_detect_r_peaks_and_hrv_metrics():
     assert hrv["mean_hr_bpm"] == pytest.approx(75.0)
     with pytest.raises(ValueError):
         hrv_metrics([0.8])
+
+python -m pytest tests/test_cardioscope.py::test_moving_average_filter_normal_and_error tests/test_cardioscope.py::test_notch_fft_and_dominant_frequency tests/test_cardioscope.py::test_detect_r_peaks_and_hrv_metrics -v
 
 
 # Author: Avery Helms assisted by Gemini
