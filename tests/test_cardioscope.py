@@ -75,11 +75,11 @@ def test_classify_heart_rate_boundaries_and_error():
     assert classify_heart_rate(100.1) == "Tachycardia"
     with pytest.raises(ValueError):
         classify_heart_rate(350)
-
-     # Test the maximum accepted heart rate
+        
+    # Test the maximum accepted heart rate
     assert classify_heart_rate(300) == "Tachycardia"
-
- # Test values outside the accepted range
+    
+    # Test values outside the accepted range
     with pytest.raises(ValueError):
         classify_heart_rate(301)
     with pytest.raises(ValueError):
@@ -92,13 +92,14 @@ def test_classify_heart_rate_boundaries_and_error():
 def test_find_peaks_simple_edge_and_refractory():
     assert find_peaks_simple([5, 1, 1, 5], 0, 1) == []
     assert find_peaks_simple([0, 1, 0, 3, 0, 0, 2, 0], 0.5, 3) == [3, 6]
-
-     # Test empty signals and signals with too few samples
-        assert find_peaks_simple([], 0.5, 1) == []
-        assert find_peaks_simple([2], 0.5, 1) == []
-        assert find_peaks_simple([0, 2], 0.5, 1) == []
+    
+    # Test empty signals and signals with too few samples
+    assert find_peaks_simple([], 0.5, 1) == []
+    assert find_peaks_simple([2], 0.5, 1) == []
+    assert find_peaks_simple([0, 2], 0.5, 1) == []
+    
     # Test a signal containing two distinct peaks
-        assert find_peaks_simple([0, 5, 0, 6, 0], 2, 2) == [1, 3]
+    assert find_peaks_simple([0, 5, 0, 6, 0], 2, 2) == [1, 3]
 
     # Test a signal with no peaks above the threshold
     assert find_peaks_simple([0, 1, 0], 2, 1) == []
