@@ -39,7 +39,6 @@ def _scripted(answers):
     return lambda prompt="": next(iterator)
 
 
-# Author: Avery Helms assisted by Gemini
 def test_f1_build_patients():
     patients_df = pd.read_csv(PATIENTS_CSV)
     pts = build_patients(clean_ecg(load_ecg(ECG_CSV)), patients_df, FS)
@@ -48,7 +47,6 @@ def test_f1_build_patients():
     assert pts["P03"].age == 61
 
 
-# Author: Avery Helms assisted by Gemini
 def test_f2_cohort_report_vs_ground_truth():
     patients_df = pd.read_csv(PATIENTS_CSV)
     truth_df = pd.read_csv(TRUTH_CSV).set_index("patient_id")
@@ -59,7 +57,6 @@ def test_f2_cohort_report_vs_ground_truth():
     assert rep.loc["P06", "rhythm"] == "Tachycardia"
 
 
-# Author: Avery Helms assisted by Gemini
 def test_f3_run_cli_scripted_and_errors(capsys):
     patients_df = pd.read_csv(PATIENTS_CSV)
     pts = build_patients(clean_ecg(load_ecg(ECG_CSV)), patients_df, FS)
