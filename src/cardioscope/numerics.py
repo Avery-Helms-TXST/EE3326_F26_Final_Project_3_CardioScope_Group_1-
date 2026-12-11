@@ -4,7 +4,7 @@ Project: CardioScope (EE 3326 Final Group Project)
 Description: Vectorized NumPy signal-processing utilities for moving-average
     filtering, baseline wander removal, FFT notch filtering, dominant
     frequency estimation, R-peak detection, and HRV metrics (Part C).
-Authors / Contributors: Samantha Conejo Portugal, edit by Avery Helms
+Authors / Contributors: Samantha Conejo Portugal assisted by ChatGpt, edit by Avery Helms
 """
 
 import numpy as np
