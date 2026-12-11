@@ -4,7 +4,7 @@ Project: CardioScope (EE 3326 Final Group Project)
 Description: Unit tests for cardioscope.data_pipeline matching the Part D
     notebook checks, including a small hand-made DataFrame test and
     ground-truth validation on the full dataset.
-Authors / Contributors: Samantha Conejo Portugal, edits by Avery Helms
+Authors / Contributors: sourced from notebook
 """
 
 from pathlib import Path
@@ -35,14 +35,12 @@ _SMALL_ECG = pd.DataFrame({
 })
 
 
-# Author: Samantha Conejo Portugal
 def test_d1_load_ecg():
     raw = load_ecg(ECG_CSV)
     assert len(raw) == 30_030
     assert list(raw.columns) == ["patient_id", "time_s", "voltage_mv"]
 
 
-# Author: Samantha Conejo Portugal
 def test_d2_clean_ecg_small_dataframe():
     before = _SMALL_ECG.copy()
     c = clean_ecg(_SMALL_ECG)
@@ -52,7 +50,6 @@ def test_d2_clean_ecg_small_dataframe():
     assert np.allclose(c["voltage_mv"].tolist(), [0.1, 0.2, 0.3, 0.2, 0.3, 0.4], atol=1e-6, rtol=1e-6)
 
 
-# Author: Samantha Conejo Portugal
 def test_d3_clean_ecg_full_dataset():
     c = clean_ecg(load_ecg(ECG_CSV))
     assert len(c) == 30_000
@@ -61,14 +58,12 @@ def test_d3_clean_ecg_full_dataset():
     assert c.index.equals(pd.RangeIndex(len(c)))
 
 
-# Author: Samantha Conejo Portugal
 def test_d4_patient_signals():
     sig = patient_signals(clean_ecg(load_ecg(ECG_CSV)))
     assert sorted(sig) == ["P01", "P02", "P03", "P04", "P05", "P06"]
     assert all(isinstance(v, np.ndarray) and v.shape == (5000,) for v in sig.values())
 
 
-# Author: Samantha Conejo Portugal
 def test_d5_beat_table_vs_ground_truth():
     truth_df = pd.read_csv(TRUTH_CSV)
     beats = beat_table(clean_ecg(load_ecg(ECG_CSV)), FS)
