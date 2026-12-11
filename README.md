@@ -158,3 +158,5 @@ run\\\_cli(patients, pipeline)
 |`Samantha Conejo Portugal`|`data\\\_pipeline.py`, `tests/test\\\_data\\\_pipeline.py`|
 |`Avery Helms`|`models.py`, `tests/test\\\_models.py`|
 |`Avery Helms`|`cli.py`, `tests/test\\\_cli.py`, `tests/test\\\_cardioscope.py`|
+|`Enrique Berlanga`|`plot_ecg_dashboard.py`|
+|`Gisselle J Castillo`|`commenting and documentation`|
