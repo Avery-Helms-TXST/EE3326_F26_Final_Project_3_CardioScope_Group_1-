@@ -3,7 +3,7 @@ File: src/cardioscope/data_pipeline.py
 Project: CardioScope (EE 3326 Final Group Project)
 Description: Pandas data-loading, cleaning, per-patient signal extraction,
     beat-table generation, patient summaries, and group comparisons (Part D).
-Authors / Contributors: Samantha Conejo Portugal
+Authors / Contributors: Samantha Conejo Portugal assisted by ChatGpt
 Documentation Contributer: Gisselle Castillo
 """
 
