@@ -4,7 +4,7 @@ Project: CardioScope (EE 3326 Final Group Project)
 Description: Unit tests for cardioscope.models covering Signal, ECGSignal,
     Filter subclasses, FilterPipeline composition/polymorphism, and Patient
     reporting (Part E and Part T).
-Authors / Contributors: Avery Helms assisted by Gemini
+Authors / Contributors: sourced from notebook
 """
 
 import numpy as np
@@ -39,7 +39,6 @@ def _default_pipeline():
     return FilterPipeline().add(BaselineRemovalFilter()).add(NotchFilter())
 
 
-# Author: <member name>
 def test_e1_signal_basics_properties_and_repr():
     s = Signal(np.arange(500), 250)
     assert len(s) == 500
@@ -49,7 +48,6 @@ def test_e1_signal_basics_properties_and_repr():
     assert repr(s) == "Signal(n=500, fs=250 Hz, duration=2.00 s)"
 
 
-# Author: <member name>
 def test_e2_validation_and_abstract_filter():
     with pytest.raises(ValueError):
         Signal([1, 2, 3], 0)
@@ -59,7 +57,6 @@ def test_e2_validation_and_abstract_filter():
         Filter()
 
 
-# Author: <member name>
 def test_e3_segment_preserves_class_and_metadata():
     e = ECGSignal(np.arange(1000), 250, "PX")
     seg = e.segment(1.0, 2.0)
@@ -70,7 +67,6 @@ def test_e3_segment_preserves_class_and_metadata():
     assert len(e) == 1000
 
 
-# Author: <member name>
 def test_e4_filter_polymorphism_and_immutability():
     raw_wave = np.sin(2 * np.pi * 5 * _T) + 0.8 * np.sin(2 * np.pi * 60 * _T)
     x = Signal(raw_wave, FS)
@@ -82,7 +78,6 @@ def test_e4_filter_polymorphism_and_immutability():
     assert np.allclose(x.data[:5], raw_wave[:5], atol=1e-6, rtol=1e-6)
 
 
-# Author: <member name>
 def test_e5_filter_pipeline_composite_and_polymorphism():
     p = _default_pipeline()
     assert isinstance(p, Filter) and len(p) == 2
@@ -94,7 +89,6 @@ def test_e5_filter_pipeline_composite_and_polymorphism():
         p.add("notch")
 
 
-# Author: <member name>
 def test_e6_ecg_signal_hr_peaks_and_hrv():
     e = ECGSignal(_pulse_ecg(hr=75), FS, "PX")
     assert e.heart_rate() == pytest.approx(75.0, abs=0.5)
@@ -102,7 +96,6 @@ def test_e6_ecg_signal_hr_peaks_and_hrv():
     assert e.hrv()["sdnn_ms"] < 5
 
 
-# Author: <member name>
 def test_e7_patient_attach_and_report():
     pat = Patient("PX", 40, "F")
     with pytest.raises(RuntimeError):
