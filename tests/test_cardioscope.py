@@ -161,8 +161,6 @@ def test_detect_r_peaks_and_hrv_metrics():
     with pytest.raises(ValueError):
         hrv_metrics([0.8])
 
-python -m pytest tests/test_cardioscope.py::test_moving_average_filter_normal_and_error tests/test_cardioscope.py::test_notch_fft_and_dominant_frequency tests/test_cardioscope.py::test_detect_r_peaks_and_hrv_metrics -v
-
 
 # Author: Avery Helms assisted by Gemini
 def test_clean_ecg_small_handmade_dataframe():
