@@ -3,7 +3,7 @@ File: tests/test_cli.py
 Project: CardioScope (EE 3326 Final Group Project)
 Description: Unit tests for cardioscope.cli covering patient construction,
     cohort reporting, and scripted command-line menu behavior (Part F and Part T).
-Authors / Contributors: Avery Helms assisted by Gemini
+Authors / Contributors:sourced from notebook, Avery Helms assisted by Gemini
 """
 
 from pathlib import Path
